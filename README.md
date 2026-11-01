@@ -1,4 +1,4 @@
-# Universitat Pompeu Fabra (universitat-pompeu-fabra)
+# Universitat Pompeu Fabra
 
 <!-- API-EVANGELIST-PROVENANCE:BEGIN -->
 > ### About this repository
@@ -64,72 +64,114 @@
 > Full detail: **[Where this data comes from](https://apievangelist.com/about/where-our-data-comes-from)**
 <!-- API-EVANGELIST-PROVENANCE:END -->
 
-Universitat Pompeu Fabra (UPF) is a public research university in Barcelona, Catalonia, Spain, founded in 1990 and ranked #266 in the QS World University Rankings 2025. This repository catalogs UPF's public developer and API footprint as an APIs.json provider profile for the API Evangelist network. Re-profiled 2026-09-01 under the university pipeline, which settles **who operates each surface** before saving anything. UPF operates no developer portal and publishes no OpenAPI, AsyncAPI or SDK of its own. What it does operate, verified live, is the e-Repositori institutional repository on its own domain (DSpace 7.6.8 REST/HAL API + OAI-PMH 2.0 + a deployed Shibboleth SP), alongside a SAML identity in eduGAIN via RedIRIS SIR and Crossref/ROR registry memberships.
+Universitat Pompeu Fabra (UPF) is a public research university in Barcelona, Catalonia, Spain, founded in 1990 and ranked #266 in the QS World University Rankings 2025. UPF operates no developer portal and publishes no OpenAPI, AsyncAPI or SDK of its own; a re-profile on 2026-09-01 probed every candidate host and found none. What it does operate, verified live, is the UPF Digital Repository (e-Repositori) at repositori.upf.edu — self-hosted on UPF's own domain running DSpace 7.6.8, whose REST/HAL API answers at /server/api with 67 link relations over 78 communities, 1,022 collections and 43,503 discoverable objects, and whose OAI-PMH 2.0 endpoint answers verb=Identify at repositori-api.upf.edu with 13 metadata formats and 100 sets. The repository, the host and the content are UPF's; the API contract is the DSpace project's generic open-source one and is deliberately not saved here. The same host runs a real Shibboleth SP — the REST API returns WWW-Authenticate: shibboleth with a Shibboleth.sso/Login location — and UPF's own SAML 2.0 Identity Provider is registered in eduGAIN through RedIRIS SIR, the Spanish national research and education federation, as entityID https://www.rediris.es/sir/upfidp with shibmd:Scope upf.edu, Sirtfi asserted and the REFEDS Research and Scholarship entity category. UPF is a Crossref member (member 14960, DOI prefix 10.31009, 1,593 DOIs) and holds ROR 04n0g0b29; it has no DataCite client of its own. The "UPF en Xifres 2.0" linked open data portal that the June 2026 profile was built around — a CKAN action API and a Virtuoso SPARQL endpoint at data.upf.edu — no longer exists: data.upf.edu returns an authoritative NXDOMAIN from UPF's own nameservers, and both entries have been removed. Most other UPF software is published by research groups, above all the Music Technology Group on GitHub, rather than as institutional APIs.
 
-- APIs.json: https://raw.githubusercontent.com/api-evangelist/universitat-pompeu-fabra/refs/heads/main/apis.yml
-- Run with Naftiko: https://github.com/naftiko/fleet?utm_source=api-evangelist&utm_medium=readme&utm_campaign=universitat-pompeu-fabra-api-evangelist&utm_content=repo
+**Areas:** University · Higher Education · Education · Public Research University · Spain · Catalonia · Barcelona · Institutional Repository · Research Data · Identity Federation · OAI-PMH · DSpace
 
-## Type
+## Universitat Pompeu Fabra on APIs.io
 
-- university / Public Research University
-- Index
-- Consumer
-- 3rd-Party
+Everything profiled for Universitat Pompeu Fabra is published on APIs.io rather than in this repository. Start at the provider page — **[apis.io/providers/universitat-pompeu-fabra/](https://apis.io/providers/universitat-pompeu-fabra/)** — or go straight to one of the APIs or properties below.
 
-## Tags
+### APIs (6)
 
-University, Higher Education, Education, Public Research University, Spain, Catalonia, Barcelona, Institutional Repository, Research Data, Identity Federation, OAI-PMH, DSpace, Shibboleth, Crossref
+- [UPF Digital Repository REST API (DSpace 7)](https://apis.io/apis/universitat-pompeu-fabra/repository-rest/) — e-Repositori (Repositori digital de la UPF) is UPF's open-access institutional repository, self-hosted on UPF's own domain. Probed 2026-09-01: GET…
+- [UPF Digital Repository OAI-PMH Endpoint](https://apis.io/apis/universitat-pompeu-fabra/repository-oai/) — OAI-PMH 2.0 metadata harvesting endpoint for e-Repositori, on UPF's own host. Probed 2026-09-01: verb=Identify returns HTTP 200 text/xml with repositoryName…
+- [UPF SAML 2.0 Identity Provider (RedIRIS SIR / eduGAIN)](https://apis.io/apis/universitat-pompeu-fabra/identity-federation/) — UPF's institutional single sign-on, registered in eduGAIN through RedIRIS SIR, the Spanish national research and education federation. entityID…
+- [Crossref Membership (member 14960, prefix 10.31009)](https://apis.io/apis/universitat-pompeu-fabra/crossref-member/) — UPF is a Crossref member and registers DOIs under its own prefix. Probed 2026-09-01: GET https://api.crossref.org/members/14960 returns HTTP 200 with…
+- [ROR Registration (04n0g0b29)](https://apis.io/apis/universitat-pompeu-fabra/ror/) — UPF's entry in the Research Organization Registry. Probed 2026-09-01: GET https://api.ror.org/v2/organizations/04n0g0b29 returns HTTP 200 application/json…
+- [Guies BibTIC (Springshare LibGuides tenant)](https://apis.io/apis/universitat-pompeu-fabra/libguides/) — guiesbibtic.upf.edu is UPF Library/CRAI's guides platform and the host of its generative-AI guidance for students and staff. It is not UPF-operated…
 
-## Surfaces (each carries an operator)
+### Published properties
 
-| Surface | Operator | Base |
-|---|---|---|
-| UPF Digital Repository REST API (DSpace 7.6.8) | `institution` | https://repositori.upf.edu/server/api |
-| UPF Digital Repository OAI-PMH | `institution` | https://repositori-api.upf.edu/oai/request |
-| UPF SAML 2.0 Identity Provider (RedIRIS SIR / eduGAIN) | `federation` | https://www.rediris.es/sir/upfidp |
-| Crossref membership (member 14960, prefix 10.31009) | `registry` | https://api.crossref.org/members/14960 |
-| ROR registration (04n0g0b29) | `registry` | https://api.ror.org/v2/organizations/04n0g0b29 |
-| Guies BibTIC (Springshare LibGuides tenant) | `tenant` | https://guiesbibtic.upf.edu/iag |
+Each property below is a page on APIs.io carrying the machine-readable artifact and what it says.
 
-No specification is saved for the DSpace REST API: the deployment and the content are UPF's, but the contract is the DSpace project's generic open-source one and belongs with DSpace, not with UPF.
+#### JSON-LD (1)
 
-## Conformance (education regime)
+Linked-data contexts for the provider's vocabulary.
 
-- [conformance/universitat-pompeu-fabra-conformance.yml](conformance/universitat-pompeu-fabra-conformance.yml)
-- Live-evidenced: `oai-pmh`, `shibboleth`, `saml`, `crossref`. Recorded false with evidence: `datacite`, `scim`, `lti`, `orcid`, `oneroster`, `ed-fi`, `caliper`, `qti`.
+- [Universitat Pompeu Fabra Context](https://apis.io/jsonld/universitat-pompeu-fabra/universitat-pompeu-fabra-context/)
 
-## Plans / Rate Limits / FinOps
+#### Security (1)
 
-- Plans: [plans/universitat-pompeu-fabra-plans-pricing.yml](plans/universitat-pompeu-fabra-plans-pricing.yml)
-- Rate Limits: [rate-limits/universitat-pompeu-fabra-rate-limits.yml](rate-limits/universitat-pompeu-fabra-rate-limits.yml)
-- FinOps: [finops/universitat-pompeu-fabra-finops.yml](finops/universitat-pompeu-fabra-finops.yml)
+Authentication, trust centre, and vulnerability disclosure.
 
-## Timestamps
+- [Universitat Pompeu Fabra Domain Security](https://apis.io/security/universitat-pompeu-fabra/universitat-pompeu-fabra-domain-security/)
 
-- Created: 2026-06-03
-- Modified: 2026-09-01
+#### Plans and pricing (1)
 
-## Common Properties
+Published plans, tiers and prices.
 
-- Website: https://www.upf.edu/en/home (HTTP 403 — Cloudflare bot challenge; live but unreadable by us)
-- API Reference: https://repositori.upf.edu/server/api
-- Research Repository: https://repositori.upf.edu
-- Identity Federation: https://www.rediris.es/sir/upfidp
-- AI Policy / AI Tooling: https://guiesbibtic.upf.edu/iag
-- GitHub (Music Technology Group): https://github.com/MTG
-- LinkedIn: https://www.linkedin.com/school/universitat-pompeu-fabra/
+- [Universitat Pompeu Fabra Plans Pricing](https://apis.io/plans/universitat-pompeu-fabra/universitat-pompeu-fabra-plans-pricing/)
 
-## Notes
+#### Rate limits (1)
 
-- **The `data.upf.edu` open data portal is gone.** The June 2026 profile was built around "UPF en Xifres 2.0" — a CKAN action API and a Virtuoso SPARQL endpoint at `data.upf.edu` — and recorded both as APIs. That host now returns an authoritative NXDOMAIN from UPF's own nameservers (ns1-ns6.upf.edu), reproduced against 8.8.8.8 and 1.1.1.1. The June profile had itself observed HTTP 000 and excused it as "likely geo/firewall restrictions", cataloging the portal from documentation rather than a live probe. Both API entries and the DeveloperPortal pointer have been removed as dead.
-- The DSpace REST API and OAI-PMH endpoints were re-verified live on 2026-09-01: 78 communities, 1,022 collections, 43,503 discoverable objects, 13 OAI metadata formats, 100 sets, earliest datestamp 2009-01-23.
-- `repositori.upf.edu` advertises a real Shibboleth SP: the REST API answers with `WWW-Authenticate: shibboleth ... location="https://repositori.upf.edu/Shibboleth.sso/Login?..."`.
-- `guiesbibtic.upf.edu` is a vendor tenancy behind an institution hostname — it CNAMEs to `secure-eu.libguides.com` (Springshare). The content is UPF's; the platform is not.
-- Every `www.upf.edu` URL, including `/llms.txt` and `/robots.txt`, returns HTTP 403 from a Cloudflare bot challenge. That is a finding about the edge, not a gap in UPF.
-- No course catalog, timetable, registrar, library discovery, research-computing or campus-life API was found on any upf.edu host. `api.upf.edu` resolves but resets the TLS connection.
-- Research-group code (MTG, aig-upf, IPCV, wn-upf, TalnUPF, decolab) lives on GitHub but is not an institutional API offering.
-- No endpoints were fabricated; every claim above is backed by a status code recorded in `x-coverage.evidence` in apis.yml.
+Published request limits.
 
-## Maintainers
+- [Universitat Pompeu Fabra Rate Limits](https://apis.io/rate-limits/universitat-pompeu-fabra/universitat-pompeu-fabra-rate-limits/)
 
-- Kin Lane — kin@apievangelist.com
+#### FinOps (1)
+
+What the API costs to run, by operation.
+
+- [Universitat Pompeu Fabra Finops](https://apis.io/finops/universitat-pompeu-fabra/universitat-pompeu-fabra-finops/)
+
+## Where to find this API
+
+Links to the company's own pages. This repository publishes no copy of their specifications — the canonical document is theirs and lives at the URLs below.
+
+- [Website](https://www.upf.edu/en/home)
+- [Documentation](https://repositori-api.upf.edu/oai/request?verb=Identify)
+- [API reference](https://repositori.upf.edu/server/api)
+
+## API Evangelist rating
+
+**Kin Score 20.3** — emerging · rubric 0.24.0 · scored 2026-10-17
+
+| Facet | Score |
+|---|---|
+| Discoverability | 71.4 |
+| Contract quality | 14.3 |
+| Contract governance | 4.5 |
+| Operational transparency | 10.5 |
+| Developer ergonomics | 28.6 |
+| Access clarity | 5.3 |
+
+**Agent readiness 3.1** — human-only
+
+| Agent-readiness dimension | Result |
+|---|---|
+| Spec Presence | — |
+| Agentic Access | — |
+| Reversibility Documented | — |
+| MCP Server | — |
+| Auth Clarity | bearer (partial credit) |
+| Idempotency | — |
+| Error Semantics | — |
+| OpenAPI Examples | — |
+| Rate Limit Signal | derived (partial credit) |
+| Event Surface Described | — |
+| Agent Skills | — |
+| Well Known Catalog | — |
+| Consent Identity | — |
+| Agent Card | — |
+| Dry Run Mode | — |
+| Delegated Identity | — |
+| Protected Resource Metadata | — |
+| Dynamic Client Registration | — |
+| Agentic Commerce | — |
+
+**Regulatory alignment 24.5** — Education & Research
+
+The rubric is published at [github.com/api-evangelist/kin-score](https://github.com/api-evangelist/kin-score). The per-check breakdown behind these numbers — which checks were earned, partial or missed — along with score history and how this provider compares to its peers, is available at [apis.io/providers/universitat-pompeu-fabra/](https://apis.io/providers/universitat-pompeu-fabra/).
+
+## How this profile is made
+
+API Evangelist profiles a company's public API surface the way a developer would find it: the website, developer portal and documentation, the specifications it publishes, its public repositories, and its pricing, status and changelog pages. From that it derives the properties above — contracts split per API, workflows, schemas, collections, governance rules, plans and rate limits — and scores them against the published [Kin Score rubric](https://github.com/api-evangelist/kin-score).
+
+The artifacts are published on [APIs.io](https://apis.io), not in this repository. This repository is the public record for Universitat Pompeu Fabra: the place to say something is wrong, missing or out of date, and to ask for a re-score or a removal.
+
+## Open an issue
+
+- **Something about this listing** — a wrong description, a missing API, a stale artifact or a question about the rating: [open an issue on this repository](https://github.com/api-evangelist/universitat-pompeu-fabra/issues/new).
+- **A new API, or one that is not in the catalog yet** — [submit it on APIs.io](https://apis.io/add/).
+- **Anything else** — [the APIs.io inbox](https://github.com/api-search/inbox/issues/new) or [info@apievangelist.com](mailto:info@apievangelist.com).
